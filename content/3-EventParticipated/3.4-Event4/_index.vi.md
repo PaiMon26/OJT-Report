@@ -1,125 +1,138 @@
 ---
-title: "Event 1"
+title: "Event 4"
 date: 2024-01-01
-weight: 1
+weight: 4
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: " <b> 4.4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# Bài thu hoạch "Cloud Native & Infrastructure – Kubernetes, Elixir & IaC"
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Giới thiệu các công nghệ nền tảng trong hệ thống cloud-native hiện đại
+- Cung cấp kiến thức về Kubernetes, DevOps và Infrastructure as Code
+- Chia sẻ tư duy thiết kế hệ thống resilient và scalable
+- Giúp người tham dự hiểu rõ hơn về cách vận hành hệ thống production
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Bao Huynh** - Junior Cloud Native Developer, Endava Vietnam; Founder / Head Lab, ITea Lab
+- **Nguyen Ta Minh Triet** - R&D Member at ITea Lab, Swinburne Vietnam; SAP Developer Intern, Bosch GSV
+- **Thinh Nguyễn** - FCAJ Cloud Engineer Trainee
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### 1. Kubernetes và Amazon EKS
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+Kubernetes là nền tảng điều phối container, hỗ trợ triển khai application, scaling, self-healing và load balancing. Có thể xem Kubernetes như một lớp vận hành cho hệ thống phân tán hiện đại.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+Amazon EKS là dịch vụ Kubernetes được AWS quản lý, trong đó AWS phụ trách control plane như API server, etcd và high availability. Phần worker nodes và application vẫn do người dùng quản lý thông qua EC2 hoặc Fargate.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Điểm nổi bật:
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+- EKS giúp giảm công sức setup Kubernetes và tích hợp tốt với hệ sinh thái AWS
+- Kubernetes thuần phù hợp khi cần tránh vendor lock-in, hỗ trợ multi-cloud hoặc muốn tùy chỉnh sâu hơn
+- Kiến trúc EKS thường gồm control plane do AWS quản lý, worker nodes, VPC và load balancer như ALB hoặc NLB
 
-#### Domain-Driven Design (DDD)
+Insight chính:
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+- EKS phù hợp khi cần triển khai nhanh và đơn giản hóa vận hành
+- Kubernetes thuần phù hợp khi cần mức độ linh hoạt và kiểm soát cao hơn
+- Điều quan trọng không nằm ở việc chọn công cụ nào, mà là chọn đúng trade-off cho hệ thống
 
-#### Event-Driven Architecture
+#### 2. Elixir, BEAM và Fault-Tolerance
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+Elixir là ngôn ngữ lập trình functional chạy trên BEAM, máy ảo Erlang nổi tiếng về khả năng chịu lỗi và concurrency. Mô hình process của Elixir sử dụng lightweight process, không chia sẻ memory và giao tiếp qua message passing.
 
-#### Compute Evolution
+Lợi ích chính:
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+- Không cần lock trong nhiều tình huống đồng thời
+- Hạn chế race condition
+- Scale tốt trong hệ thống nhiều process
 
-#### Amazon Q Developer
+Khả năng chịu lỗi được xây dựng theo triết lý "Let it crash", nghĩa là thay vì cố xử lý mọi lỗi bằng defensive programming, hệ thống được thiết kế để tự phục hồi khi process bị lỗi.
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+OTP cung cấp các thành phần quan trọng như:
+
+- Supervisor tree
+- GenServer
+- Restart strategy
+
+Các cơ chế này giúp hệ thống tự restart process khi có sự cố. Ngoài ra, Elixir còn có hệ sinh thái tooling như Mix, Hex, ExUnit và Observer, cho thấy sự gắn kết chặt chẽ giữa phát triển và vận hành.
+
+Insight chính:
+
+- Hệ thống hiện đại không nên chỉ cố tránh lỗi, mà cần được thiết kế để recover tốt khi lỗi xảy ra
+- Elixir tiếp cận theo hướng resilience-first, khác với cách defensive programming phổ biến trong nhiều backend truyền thống
+
+#### 3. Infrastructure as Code
+
+Infrastructure as Code là cách quản lý hạ tầng bằng code thay vì thao tác thủ công. Cách tiếp cận này mang lại automation, reproducibility và version control cho hệ thống.
+
+Terraform được giới thiệu như một công cụ declarative hỗ trợ multi-cloud, với cấu trúc cơ bản gồm:
+
+- `main.tf`
+- `variables.tf`
+- `outputs.tf`
+- `providers.tf`
+
+Ở mức nâng cao, Terraform có thể tổ chức theo:
+
+- `modules`
+- `environment`
+- `bootstrap`
+
+Ngoài Terraform, sự kiện cũng đề cập đến:
+
+- AWS CloudFormation, công cụ IaC gốc của AWS sử dụng YAML hoặc JSON
+- AWS CDK, cho phép mô tả hạ tầng bằng code như TypeScript hoặc Python theo mô hình App, Stack và Construct
+- LocalStack, công cụ mô phỏng AWS trên local để test hệ thống mà không phát sinh nhiều chi phí
+
+Insight chính:
+
+- Sự khác biệt giữa các tool không quan trọng bằng cách tổ chức structure và kỷ luật triển khai
+- CDK phù hợp với developer làm việc sâu với AWS
+- Terraform phù hợp khi cần multi-cloud và ecosystem rộng hơn
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
+#### Tư Duy Công Nghệ
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+- Hiểu rõ hơn cách thiết kế hệ thống cloud-native trong môi trường production
+- Nhận ra tầm quan trọng của trade-off khi lựa chọn công nghệ
+- Tiếp cận tư duy xây dựng hệ thống resilient và scalable
 
-#### Kiến Trúc Kỹ Thuật
+#### Kiến Thức Kỹ Thuật
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+- Làm quen với Kubernetes và Amazon EKS
+- Hiểu sơ bộ về fault-tolerant system thông qua Elixir và BEAM
+- Nắm được vai trò của Infrastructure as Code trong quản lý hạ tầng
+- Có cái nhìn tổng quan về cách deploy và vận hành hệ thống production
 
-#### Chiến Lược Hiện Đại Hóa
+#### Ứng Dụng Vào Công Việc
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- Có thể áp dụng tư duy IaC trong quản lý hệ thống
+- Hiểu rõ hơn cách deploy ứng dụng container và tổ chức hạ tầng
+- Có thêm định hướng trong việc xây dựng hệ thống scalable và DevOps pipeline trong tương lai
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Sự kiện mang lại góc nhìn rõ ràng hơn về các công nghệ nền tảng trong hệ thống cloud-native như Kubernetes, EKS, Elixir và Infrastructure as Code. Nội dung được trình bày theo hướng vừa có kiến thức nền tảng, vừa liên hệ với vận hành production, nên giúp việc tiếp cận trở nên trực quan hơn.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Một số phần như fault-tolerance trên BEAM hay sự khác biệt giữa các công cụ IaC còn mang tính chuyên sâu, vì vậy phần lớn kiến thức được tiếp cận ở mức tổng quan. Dù vậy, sự kiện vẫn giúp hình dung rõ hơn cách các hệ thống hiện đại được thiết kế để scale tốt, chịu lỗi tốt và có khả năng tự động hóa cao trong vận hành.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+### Bài học rút ra
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+- Không có công nghệ tốt nhất cho mọi trường hợp, chỉ có lựa chọn phù hợp với bối cảnh hệ thống
+- Hệ thống hiện đại cần được thiết kế để chịu lỗi và tự phục hồi
+- Infrastructure nên được quản lý bằng code thay vì thao tác thủ công
+- DevOps và cloud-native là nền tảng quan trọng trong các hệ thống quy mô lớn
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+### Một số hình ảnh khi tham gia sự kiện
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+![Hình ảnh sự kiện 1](/images/events/event4_1.jpg)
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+![Hình ảnh sự kiện 2](/images/events/event4_2.jpg)
+
+![Hình ảnh sự kiện 3](/images/events/event4_3.jpg)

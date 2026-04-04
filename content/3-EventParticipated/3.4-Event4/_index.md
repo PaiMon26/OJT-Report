@@ -1,126 +1,138 @@
 ---
-title: "Event 1"
+title: "Event 4"
 date: 2024-01-01
-weight: 1
+weight: 4
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: " <b> 4.4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
-
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+# Summary Report: "Cloud Native & Infrastructure - Kubernetes, Elixir & IaC"
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Introduce core technologies in modern cloud-native systems
+- Provide knowledge about Kubernetes, DevOps, and Infrastructure as Code
+- Share design thinking for resilient and scalable systems
+- Help participants better understand how production systems are operated
 
 ### Speakers
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Bao Huynh** - Junior Cloud Native Developer, Endava Vietnam; Founder / Head Lab, ITea Lab
+- **Nguyen Ta Minh Triet** - R&D Member at ITea Lab, Swinburne Vietnam; SAP Developer Intern, Bosch GSV
+- **Thinh Nguyễn** - FCAJ Cloud Engineer Trainee
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### 1. Kubernetes and Amazon EKS
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+Kubernetes is a container orchestration platform that helps manage application deployment, scaling, self-healing, and load balancing. It can be viewed as an operating layer for modern distributed systems.
 
-#### Transitioning to modern application architecture – Microservices
+Amazon EKS is the managed Kubernetes service on AWS. AWS handles the control plane, including the API server, etcd, and high availability, while users still manage worker nodes and applications through EC2 or Fargate.
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+Main points:
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+- EKS reduces Kubernetes setup effort and integrates well with the AWS ecosystem
+- Vanilla Kubernetes is still valuable when avoiding vendor lock-in, supporting multi-cloud, or requiring deeper customization
+- A typical EKS architecture includes an AWS-managed control plane, worker nodes, VPC networking, and load balancers such as ALB or NLB
 
-#### Domain-Driven Design (DDD)
+Key insight:
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+- EKS fits teams that want faster deployment and simpler operations
+- Vanilla Kubernetes fits systems that need greater flexibility and control
+- The important point is not choosing the most popular tool, but choosing the right trade-off for the system
 
-#### Event-Driven Architecture
+#### 2. Elixir, BEAM, and Fault Tolerance
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+Elixir is a functional programming language that runs on BEAM, the Erlang virtual machine well known for fault tolerance and concurrency. Its process model uses lightweight processes, no shared memory, and message-based communication.
 
-#### Compute Evolution
+Main benefits:
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+- No need for locks in many concurrent scenarios
+- Reduced risk of race conditions
+- Strong scalability in process-heavy systems
 
-#### Amazon Q Developer
+Fault tolerance is built around the "Let it crash" philosophy. Instead of trying to prevent every error with defensive programming, the system is designed to recover automatically when failures happen.
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+OTP provides important building blocks such as:
 
-### Key Takeaways
+- Supervisor trees
+- GenServer
+- Restart strategies
 
-#### Design Mindset
+These mechanisms allow the system to restart failed processes automatically. Elixir also comes with tooling such as Mix, Hex, ExUnit, and Observer, showing a strong connection between development and operations.
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+Key insight:
 
-#### Technical Architecture
+- Modern systems should not only try to avoid failure, but should also be designed to recover well from failure
+- Elixir follows a resilience-first approach, which differs from the defensive style common in many traditional backends
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+#### 3. Infrastructure as Code
 
-#### Modernization Strategy
+Infrastructure as Code is the practice of managing infrastructure with code instead of manual configuration. This approach brings automation, reproducibility, and version control to system operations.
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+Terraform was introduced as a declarative multi-cloud tool with a common structure including:
 
-### Applying to Work
+- `main.tf`
+- `variables.tf`
+- `outputs.tf`
+- `providers.tf`
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+At a more advanced level, Terraform can be organized with:
+
+- `modules`
+- `environment`
+- `bootstrap`
+
+The event also covered:
+
+- AWS CloudFormation, the native AWS IaC service based on YAML or JSON
+- AWS CDK, which allows infrastructure to be defined in languages such as TypeScript or Python through App, Stack, and Construct
+- LocalStack, which simulates AWS locally for testing without significant cloud cost
+
+Key insight:
+
+- The difference between tools is less important than structure and deployment discipline
+- CDK is convenient for developers working deeply in the AWS ecosystem
+- Terraform is a stronger fit when multi-cloud support and a broader ecosystem are needed
+
+### What Was Learned
+
+#### Technology Mindset
+
+- Gained a clearer view of how cloud-native systems are designed for production
+- Recognized the importance of trade-offs when choosing technologies
+- Approached system design with a stronger resilience and scalability mindset
+
+#### Technical Knowledge
+
+- Became familiar with Kubernetes and Amazon EKS
+- Built a high-level understanding of fault-tolerant systems through Elixir and BEAM
+- Understood the role of Infrastructure as Code in infrastructure management
+- Gained an overview of how production systems are deployed and operated
+
+#### Applying to Work
+
+- The IaC mindset can be applied to system management and deployment planning
+- Container-based deployment and infrastructure organization became easier to understand
+- The event provided stronger direction for building scalable systems and DevOps pipelines in the future
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+The event provided a clearer perspective on foundational technologies in cloud-native systems such as Kubernetes, EKS, Elixir, and Infrastructure as Code. The content was presented in a way that connected core concepts with real production operations, making the topics easier to relate to in practice.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+Some topics, especially fault tolerance on BEAM and the differences between IaC tools, were still quite advanced, so most of the knowledge was absorbed at a general level. Even so, the event helped clarify how modern systems are designed to scale, recover from failure, and support automation in operations.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+### Lessons Learned
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+- There is no single best technology for every case, only the most suitable choice for a given system context
+- Modern systems should be designed to tolerate failure and recover automatically
+- Infrastructure should be managed as code rather than through manual steps
+- DevOps and cloud-native thinking are essential foundations in large-scale systems
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+### Some Event Photos
 
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+![Event photo 1](/images/events/event4_1.jpg)
 
-#### Some event photos
-*Add your event photos here*  
+![Event photo 2](/images/events/event4_2.jpg)
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+![Event photo 3](/images/events/event4_3.jpg)
